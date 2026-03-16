@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SuperCorks Bookmark Sidebar</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <section class="toolbar" aria-label="Bookmark actions">
+        <div class="toolbar-top">
+          <button id="back-button" class="mini-button" type="button" hidden>Back</button>
+          <input
+            id="search-input"
+            class="search-input"
+            type="search"
+            placeholder="Search bookmarks"
+            autocomplete="off"
+            aria-label="Search bookmarks"
+          />
+        </div>
+        <div class="toolbar-actions">
+          <button id="new-bookmark-button" class="mini-button" type="button">+ Bookmark</button>
+          <button id="new-folder-button" class="mini-button" type="button">+ Folder</button>
+          <button id="refresh-button" class="mini-button" type="button">Refresh</button>
+        </div>
+        <div id="location-label" class="location-label" aria-live="polite"></div>
+      </section>
+
+      <main class="content-card">
+        <div id="tree-root" class="tree-root" aria-live="polite"></div>
+      </main>
+    </div>
+
+    <dialog id="editor-dialog" class="editor-dialog">
+      <form id="editor-form" class="editor-form" method="dialog">
+        <div class="dialog-header">
+          <h2 id="editor-title">Create bookmark</h2>
+          <button id="cancel-button" class="mini-button" type="button">Close</button>
+        </div>
+
+        <label class="form-field">
+          <span>Item type</span>
+          <select id="kind-input" name="kind">
+            <option value="bookmark">Bookmark</option>
+            <option value="folder">Folder</option>
+          </select>
+        </label>
+
+        <label class="form-field">
+          <span>Title</span>
+          <input id="title-input" name="title" type="text" maxlength="200" required />
+        </label>
+
+        <label id="url-field" class="form-field">
+          <span>URL</span>
+          <input
+            id="url-input"
+            name="url"
+            type="text"
+            inputmode="url"
+            placeholder="https://example.com"
+          />
+        </label>
+
+        <label class="form-field">
+          <span>Parent folder</span>
+          <select id="parent-input" name="parentId"></select>
+        </label>
+
+        <div class="form-actions">
+          <button id="submit-button" class="primary-button" type="submit">Save</button>
+          <button id="reset-button" class="mini-button" type="button">Reset</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
